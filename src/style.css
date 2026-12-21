@@ -1,22 +1,26 @@
 @font-face {
   font-family: Jersey;
-  src: url(../assets/fonts/jersey-10.ttf)
+  src: url(../assets/fonts/jersey-10.woff2) format('woff2');
+  font-display: swap;
 }
 
 @font-face {
   font-family: DM;
-  src: url(../assets/fonts/dm-sans-regular.ttf)
+  src: url(../assets/fonts/dm-sans-regular.woff2) format('woff2');
+  font-display: swap;
 }
 
 @font-face {
   font-family: DM;
-  src: url(../assets/fonts/dm-sans-bold.ttf);
+  src: url(../assets/fonts/dm-sans-bold.woff2) format('woff2');
+  font-display: swap;
   font-weight: 700
 }
 
 @font-face {
   font-family: Mono;
-  src: url(../assets/fonts/dm-mono.ttf)
+  src: url(../assets/fonts/dm-mono.woff2) format('woff2');
+  font-display: swap;
 }
 
 :root {
@@ -173,7 +177,7 @@ nav a:not(.cta):hover, .brand:hover, .tools button:hover {
   isolation: isolate
 }
 
-.scene, .art:after, #dust {
+#scenes, .scene, .art:after, #dust {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -513,7 +517,7 @@ noscript {
     pointer-events: none
   }
 
-  .stage .scene {
+  .stage #scenes {
     mask-image: linear-gradient(transparent, black 12%, black 88%, transparent)
   }
 
@@ -791,6 +795,54 @@ li+li {
   background: #ffdfb5
 }
 
+.contact small {
+  overflow-wrap: anywhere
+}
+
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 26px
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 9ch 1fr;
+  gap: 4px 22px;
+  align-items: baseline
+}
+
+.timeline strong {
+  font: 15px var(--mono);
+  color: #613277;
+  white-space: nowrap
+}
+
+.timeline li + li {
+  margin-top: 14px
+}
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0;
+  padding: 0
+}
+
+.tags li {
+  margin: 0;
+  padding: 3px 7px;
+  font: 13px/1.45 var(--mono);
+  border: 1px solid #ad7766;
+  background: #ffe3bd
+}
+
+.related + .related {
+  margin-inline-start: 18px
+}
+
 .actions, .links {
   display: flex;
   flex-wrap: wrap;
@@ -1028,6 +1080,10 @@ input[type=range] {
     padding: 13px 0
   }
 
+  .timeline li {
+    grid-template-columns: 1fr
+  }
+
   .row small {
     font-size: 13px
   }
@@ -1120,16 +1176,6 @@ input[type=range] {
   .scope {
     top: calc(50% + 11vw)
   }
-}
-
-/* The three exposures share the same desk and hit targets. */
-.alternate {
-  opacity: 0;
-  transition: opacity .68s ease-in-out
-}
-
-[data-time=day] #day, [data-time=night] #night {
-  opacity: 1
 }
 
 .lighting {

@@ -2,7 +2,7 @@
 
 **Malluri Sai Raghu** · Backend engineer
 
-[Open the portfolio](https://raghu-workbench.driedphlox16.chatgpt.site) · [Try the telemetry demo](https://raghu-workbench.driedphlox16.chatgpt.site/#demo) · [Explore the robot](https://raghu-workbench.driedphlox16.chatgpt.site/#robot)
+[Open the portfolio](https://raghu-workbench.driedphlox16.chatgpt.site) · [Contact](https://raghu-workbench.driedphlox16.chatgpt.site/#contact) · [Try the telemetry demo](https://raghu-workbench.driedphlox16.chatgpt.site/#demo) · [Explore the robot](https://raghu-workbench.driedphlox16.chatgpt.site/#robot)
 
 I built this interactive workbench to show how my backend projects connect to the devices that produce their data.
 
@@ -15,7 +15,7 @@ I built this interactive workbench to show how my backend projects connect to th
 - **Robot** — Rotate a Blender model and separate its components. The viewer uses Three.js with a software fallback.
 - **Lamp** — Cycle through day, sunset and night. The browser remembers your selection when local storage is available.
 
-The brief builder copies a project description for use in a freelance platform chat. It runs locally and sends no form data to a server.
+The Contact panel links to email, GitHub, LinkedIn and a public résumé. The brief builder under Services copies a project description for use in a freelance platform chat. It runs locally and sends no form data to a server.
 
 ## Run locally
 
@@ -42,11 +42,12 @@ Open [localhost on port 8000](http://127.0.0.1:8000). Use HTTP so the browser ca
 | `src/telemetry.js` | Sensor simulation and chart |
 | `src/robot.js` | Model loading, rendering and interaction |
 | `src/style.css` | Responsive layout, themes and motion |
+| `resume.pdf` | Public résumé for the Contact panel |
 | `assets/` | Images, fonts, 3D model and bundled libraries |
 
 ## Deployment
 
-Serve `index.html`, `src/` and `assets/` together at the same level. Relative paths also support hosting under a repository subdirectory.
+Serve `index.html`, `resume.pdf`, `src/` and `assets/` together at the same level. Relative paths also support hosting under a repository subdirectory.
 
 ## Third-party assets
 

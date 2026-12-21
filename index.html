@@ -8,8 +8,30 @@
   <meta name="description" content="Explore Sai Raghu's interactive workbench. Try a sensor fusion backend, take apart a 3D delivery robot, or plan a Python API and data project.">
   <meta property="og:title" content="Raghu WorkBench · Backend Engineering">
   <meta property="og:description" content="Python APIs, data pipelines and connected devices. Explore the projects and try the demos.">
-  <link rel="preload" href="assets/fonts/jersey-10.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/images/sunset.webp" as="image">
+  <meta property="og:url" content="https://raghu-workbench.driedphlox16.chatgpt.site/">
+  <meta property="og:image" content="https://raghu-workbench.driedphlox16.chatgpt.site/assets/images/sunset.webp">
+  <meta property="og:image:alt" content="Raghu’s pixel-art engineering desk at sunset">
+  <link rel="canonical" href="https://raghu-workbench.driedphlox16.chatgpt.site/">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="preload" href="assets/fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Resolve the first exposure before the browser starts fetching desk images.
+    (() => {
+      let mode = 'sunset';
+      try {
+        const saved = localStorage.getItem('workbench-light');
+        if (saved === 'day' || saved === 'night') mode = saved;
+      } catch {}
+      const preload = document.createElement('link');
+      preload.id = 'initial-scene';
+      preload.dataset.mode = mode;
+      preload.rel = 'preload';
+      preload.as = 'image';
+      preload.fetchPriority = 'high';
+      preload.href = 'assets/images/' + mode + '.webp';
+      document.head.append(preload);
+    })();
+  </script>
   <link rel="stylesheet" href="src/style.css">
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script type="module" src="src/main.js"></script>
@@ -21,15 +43,13 @@
       <a href="#projects">Projects</a>
       <a href="#services">Services</a>
       <a href="#about">About</a>
-      <a class="cta" href="#hire"><i data-icon="mail"></i>Hire me</a>
+      <a class="cta" href="#contact"><i data-icon="mail"></i>Contact</a>
     </nav>
   </header>
   <main>
     <section class="stage" aria-label="Interactive workbench">
       <div class="art" id="art">
-        <img class="scene" src="assets/images/sunset.webp" fetchpriority="high" alt="A pixel art workshop with a vintage computer, an oscilloscope and a small robot.">
-        <img class="scene alternate" id="day" src="assets/images/day.webp" fetchpriority="low" alt="">
-        <img class="scene alternate" id="night" src="assets/images/night.webp" fetchpriority="low" alt="">
+        <div id="scenes" role="img" aria-label="A pixel art workshop with a vintage computer, an oscilloscope and a small robot."></div>
         <div class="ambient" aria-hidden="true">
           <div class="steam"><b></b><b></b><b></b></div>
           <div class="trace"></div>

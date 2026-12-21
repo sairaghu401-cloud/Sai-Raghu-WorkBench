@@ -1,7 +1,7 @@
 import { $, reduced, icons, draw } from './ui.js';
 import { tick } from './desk.js';
 import { areas, projects, extras } from './projects.js';
-import { brief, projectIndex, about, notes, services, hire, initHire, detail } from './views.js';
+import { brief, projectIndex, about, notes, services, contact, hire, initHire, detail } from './views.js';
 import { demo, initDemo } from './telemetry.js';
 import { model, disposeModel } from './robot.js';
 
@@ -12,6 +12,7 @@ const pages = {
   about,
   notes,
   services,
+  contact,
   hire,
   demo
 };

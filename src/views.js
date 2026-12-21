@@ -8,6 +8,7 @@ export {
   about,
   notes,
   services,
+  contact,
   hire,
   initHire,
   detail
@@ -52,8 +53,29 @@ function notes() {
     'Education, skills and background', 'bot') + '</div>' + tail()
 }
 
+function contact() {
+  return `<h2>Get in touch</h2>
+    <div class="rows contact">
+      <a class="row" href="mailto:sairaghu971@gmail.com">
+        <i data-icon="mail"></i><div><b>Email</b><small>sairaghu971@gmail.com</small></div>
+      </a>
+      <a class="row" href="https://github.com/sairaghu401-cloud" target="_blank" rel="noopener noreferrer">
+        <i data-icon="folder"></i><div><b>GitHub</b><small>sairaghu401-cloud</small></div>
+      </a>
+      <a class="row" href="https://www.linkedin.com/in/sai-raghu-malluri" target="_blank" rel="noopener noreferrer">
+        <i data-icon="pc"></i><div><b>LinkedIn</b><small>Sai Raghu Malluri</small></div>
+      </a>
+    </div>
+    <div class="actions">
+      <a class="btn" href="resume.pdf" download="resume.pdf">Download résumé (PDF)</a>
+      ${btn('services', 'Services', 'second')}
+    </div>`;
+}
+
 function about() {
-  return '<h2>Malluri Sai Raghu</h2><p>I’m a backend engineer based in India. I build Python APIs and data pipelines. My electrical engineering background comes in handy when the data starts on a circuit board.</p><p>For my vehicle telemetry project, I had to decide what to do when two sensors reported different distances. You can <a href="#demo">try that decision yourself</a>.</p><h3>Education</h3><p>B.Tech in Electrical & Electronics Engineering at KL University, 2024–2027. Current CGPA of 8.72/10.</p><div class="rows">' +
+  const timeline = records.about.timeline.map(([dates, school]) =>
+    `<li><strong>${dates}</strong><span>${school}</span></li>`).join('');
+  return '<h2>Malluri Sai Raghu</h2><p>I’m a backend engineer based in India. I build Python APIs and data pipelines. My electrical engineering background comes in handy when the data starts on a circuit board.</p><p>For my vehicle telemetry project, I had to decide what to do when two sensors reported different distances. You can <a href="#demo">try that decision yourself</a>.</p><h3>Education</h3><ol class="timeline">' + timeline + '</ol><div class="rows">' +
     row('notes', 'Credentials & experience', 'AWS certification, patent application and railway training',
       'star') + '</div>' + tail()
 }
@@ -112,6 +134,10 @@ function detail(k) {
   const r = records[k];
   const body = r.body;
   let html = '<h2>' + r.title + '</h2><p>' + body + '</p>';
+  if (r.tags?.length) {
+    html += '<ul class="tags" aria-label="Tags">' +
+      r.tags.map(tag => '<li>' + tag + '</li>').join('') + '</ul>';
+  }
   if (k === 'computer') html += '<h3>How the data moves</h3>' + architecture(['WebSocket', 'FastAPI',
     'PostgreSQL'
   ]) + architecture(['Dashboard', 'REST API', 'Redis cache']) + '<div class="actions">' + btn('demo',
@@ -126,6 +152,9 @@ function detail(k) {
     '<p class="note">This project runs locally with Docker Compose. The demo simulates its fusion rule in your browser.</p>';
   if (k === 'robot') html += '<a class="related" href="#patent">View patent application details</a>';
   if (k === 'patent') html += '<a class="related" href="#robot">Explore the delivery robot</a>';
+  if (r.repo) {
+    html += `<a class="related code" href="${r.repo}" target="_blank" rel="noopener noreferrer">View code</a>`;
+  }
   return html + '<div class="actions">' + btn('projects', 'All projects', 'second') + btn('hire',
     'Discuss a project') + '</div>'
 }

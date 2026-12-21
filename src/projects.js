@@ -9,6 +9,7 @@ export const projects = {
 export const extras = {
   about: ['About me', 'pc'],
   projects: ['Projects', 'folder'],
+  contact: ['Contact', 'mail'],
   hire: ['Project brief', 'mail'],
   notes: ['Field notes', 'book'],
   services: ['Services', 'chip'],
@@ -26,6 +27,7 @@ export const descriptions = [
 
 export const records = {
   "computer": {
+    "repo": "https://github.com/sairaghu401-cloud/Vehicle-Telemetry-Sensor-Fusion-Backend",
     "label": "Telemetry workstation",
     "short": "Flagship backend project",
     "title": "Vehicle Telemetry & Sensor Fusion Backend",
@@ -53,6 +55,7 @@ export const records = {
     "note": "Local development stack. The repository includes implementation, architecture documentation and test sources."
   },
   "logbook": {
+    "repo": "https://github.com/sairaghu401-cloud/ev-charging-sql",
     "label": "Data logbook",
     "short": "Python and SQL data analysis",
     "title": "EV Charging Station Data Pipeline",
@@ -76,6 +79,7 @@ export const records = {
     ]
   },
   "robot": {
+    "repo": "https://github.com/sairaghu401-cloud/KLNavBot",
     "label": "Delivery robot",
     "short": "Patent-linked connected robotics",
     "title": "Campus delivery robot",
@@ -99,6 +103,7 @@ export const records = {
     ]
   },
   "sentinel": {
+    "repo": "https://github.com/sairaghu401-cloud/sentinel-ecu",
     "label": "CAN development boards",
     "short": "CAN gateway simulator",
     "title": "Sentinel ECU",
@@ -124,6 +129,7 @@ export const records = {
     ]
   },
   "scope": {
+    "repo": "https://github.com/sairaghu401-cloud/EV-Collision-Warning-System",
     "label": "Oscilloscope",
     "short": "EV collision warning",
     "title": "EV Collision Warning System",
@@ -240,6 +246,7 @@ export const records = {
     "body": "AWS Certified Cloud Practitioner, earned November 5, 2026. Valid through November 5, 2029."
   },
   "brake": {
+    "repo": "https://github.com/sairaghu401-cloud/BrakeWitness-Web",
     "label": "BrakeWitness",
     "short": "Data integrity and event verification",
     "title": "BrakeWitness",
