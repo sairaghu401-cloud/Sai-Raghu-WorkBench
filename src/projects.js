@@ -1,5 +1,30 @@
-const $=id=>document.getElementById(id);
-const records={
+export const projects = {
+  computer: ['Vehicle telemetry backend', 'Python · FastAPI · PostgreSQL · Redis', 'pulse'],
+  logbook: ['EV charging data pipeline', 'Python · SQLite · 207 stations', 'book'],
+  brake: ['BrakeWitness', 'JavaScript · Event log verification', 'folder'],
+  robot: ['Campus delivery robot', 'ESP32 · GPS · Firebase · 3D model', 'bot'],
+  sentinel: ['Sentinel ECU', 'CAN gateway · Browser simulator', 'chip'],
+  scope: ['EV collision warning', 'Raspberry Pi · Radar · Python', 'pulse']
+};
+export const extras = {
+  about: ['About me', 'pc'],
+  projects: ['Projects', 'folder'],
+  hire: ['Project brief', 'mail'],
+  notes: ['Field notes', 'book'],
+  services: ['Services', 'chip'],
+  demo: ['Telemetry demo', 'pulse'],
+  patent: ['Patent application', 'star'],
+  railway: ['Railway training', 'book'],
+  cloud: ['AWS certification', 'star']
+};
+export const areas = ['Backend APIs', 'Data pipelines', 'Connected devices'];
+export const descriptions = [
+  'I build Python APIs for web and mobile apps. I can add sign-in, connect PostgreSQL, and hand over documented endpoints with tests and a Docker setup.',
+  'I write Python loaders and SQL queries to turn raw JSON or CSV files into a database you can check, filter and report on.',
+  'I connect sensors and controllers to a backend. I can define the message format, record readings and build a dashboard for the latest device state.'
+];
+
+export const records = {
   "computer": {
     "label": "Telemetry workstation",
     "short": "Flagship backend project",
@@ -17,7 +42,7 @@ const records={
       "pytest",
       "GitHub Actions"
     ],
-    "body": "A real-time backend for ingesting radar, ToF and GPS data from devices, persisting historical readings, maintaining live state and exposing authenticated APIs. It is the project that best represents my backend engineering focus.",
+    "body": "I built a Python service to collect radar, GPS and time-of-flight readings. A dashboard can request the latest reading from Redis while PostgreSQL keeps the history for later analysis.",
     "bullets": [
       "Asynchronous REST endpoints for device management, filtered history and fused events, with pagination.",
       "Persistent readings in PostgreSQL and a Redis latest-reading cache with a five-minute expiry.",
@@ -38,7 +63,7 @@ const records={
       "SQLite",
       "JSON"
     ],
-    "body": "A small, real-data SQL project built from the ChargeX station dataset. It loads 207 curated charging station records across seven Indian states into SQLite and uses relational queries to investigate coverage and data quality.",
+    "body": "I loaded 207 charging stations across seven Indian states into SQLite. I wrote five queries to check what was missing and compare coverage by region, city and connector type.",
     "bullets": [
       "Python standard-library loader builds a relational database from JSON.",
       "Five SQL queries cover state and connector counts, city counts, missing-field checks and a region join.",
@@ -53,7 +78,7 @@ const records={
   "robot": {
     "label": "Delivery robot",
     "short": "Patent-linked connected robotics",
-    "title": "KLNavBot / Campus Delivery Robot",
+    "title": "Campus delivery robot",
     "kind": "PROJECT / CLOUD-CONNECTED EMBEDDED SYSTEMS",
     "tags": [
       "ESP32",
@@ -61,7 +86,7 @@ const records={
       "Firebase Realtime Database",
       "IoT"
     ],
-    "body": "A connected autonomous delivery robot project integrating ESP32 control, GPS tracking, ultrasonic obstacle detection and a Firebase-backed monitoring dashboard. The related sensor-fusion navigation work is associated with a published patent application.",
+    "body": "Our campus delivery robot used an ESP32 to report GPS position and obstacle status through Firebase. The dashboard showed where the robot was and let the operator send commands.",
     "bullets": [
       "Streaming robot position, state and obstacle status through Firebase.",
       "Remote command and telemetry paths, with dashboard route visualization.",
@@ -132,7 +157,7 @@ const records={
       "Published patent application",
       "Co-inventor"
     ],
-    "body": "Co-inventor on the published Indian patent application for sensor fusion in a campus delivery robot. This is a key achievement connecting my software and hardware work to a documented engineering invention.",
+    "body": "I’m a co-inventor on a published Indian patent application for the campus delivery robot’s sensor-fusion navigation system.",
     "bullets": [
       "Application no. 202641059349",
       "Publication: May 2026"
@@ -150,7 +175,7 @@ const records={
       "Traction",
       "Distribution"
     ],
-    "body": "Industrial training and site exposure with the Electrical Department, South Central Railway, Vijayawada.",
+    "body": "I trained with the Electrical Department of South Central Railway in Vijayawada in 2024.",
     "bullets": [
       "Observed preventive maintenance, inspection and switchgear testing procedures.",
       "Gained exposure to 25 kV AC traction and low-voltage distribution infrastructure.",

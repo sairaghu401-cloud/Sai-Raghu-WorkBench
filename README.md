@@ -2,25 +2,52 @@
 
 **Malluri Sai Raghu** · Backend engineer
 
-[Explore the portfolio](https://raghu-workbench.driedphlox16.chatgpt.site)
+[Open the portfolio](https://raghu-workbench.driedphlox16.chatgpt.site) · [Try the telemetry demo](https://raghu-workbench.driedphlox16.chatgpt.site/#demo) · [Explore the robot](https://raghu-workbench.driedphlox16.chatgpt.site/#robot)
 
-An interactive pixel-art desk for exploring my backend and embedded engineering projects. The oscilloscope opens a local simulation of my vehicle telemetry backend’s sensor fusion rule. The robot opens a 3D model of a campus delivery robot.
+I built this interactive workbench to show how my backend projects connect to the devices that produce their data.
 
-## Running locally
+[![Pixel-art workbench at sunset with a computer, oscilloscope and tracked robot](assets/images/sunset.webp)](https://raghu-workbench.driedphlox16.chatgpt.site)
 
-From the repository root, run `python -m http.server 8000` and visit `http://localhost:8000`. The site uses static files and has no build step. Serving over HTTP allows the viewer to load its model.
+## Explore the desk
 
-## Project structure
+- **Computer** — Browse Python APIs, data pipelines and embedded systems projects.
+- **Oscilloscope** — Compare two simulated sensor readings and see when the backend flags a mismatch.
+- **Robot** — Rotate a Blender model and separate its components. The viewer uses Three.js with a software fallback.
+- **Lamp** — Cycle through day, sunset and night. The browser remembers your selection when local storage is available.
 
-- `index.html` and `style.css` define the desk, responsive layout and project windows.
-- `app.js` handles navigation, animation, the sensor demo and 3D viewer.
-- `projects.js` contains project and credential details.
-- `robot.json` stores the illustrative model exported from Blender. The viewer includes a software rendering fallback for browsers without WebGL.
+The brief builder copies a project description for use in a freelance platform chat. It runs locally and sends no form data to a server.
 
-The brief builder copies text locally so clients can send it through their freelance platform. It does not submit form data to a server.
+## Run locally
 
-The site bundles Three.js, GSAP, Jersey 10, DM Sans and DM Mono. See the accompanying license files and GSAP header for terms.
+Clone the repository and start a static server with Python 3.
 
-## Desk lighting
+```sh
+git clone https://github.com/sairaghu401-cloud/Sai-Raghu-WorkBench.git
+cd Sai-Raghu-WorkBench
+python -m http.server 8000 --bind 127.0.0.1
+```
 
-Use the three pixel icons in the footer to switch between daylight, sunset and night, or select the lamp to cycle through them. The last choice is stored in the browser when local storage is available. Ambient motion follows the system reduced motion setting.
+Open [localhost on port 8000](http://127.0.0.1:8000). Use HTTP so the browser can load JavaScript modules and the model data. No package installation, build step or credentials are required.
+
+## Repository guide
+
+| Path | Purpose |
+| --- | --- |
+| `index.html` | Page structure and interactive desk objects |
+| `src/main.js` | Navigation, window lifecycle and focus |
+| `src/desk.js` | Lighting, sound and ambient effects |
+| `src/projects.js` | Project descriptions, services and credentials |
+| `src/views.js` | Project windows and brief builder |
+| `src/ui.js` | Shared controls and pixel icons |
+| `src/telemetry.js` | Sensor simulation and chart |
+| `src/robot.js` | Model loading, rendering and interaction |
+| `src/style.css` | Responsive layout, themes and motion |
+| `assets/` | Images, fonts, 3D model and bundled libraries |
+
+## Deployment
+
+Serve `index.html`, `src/` and `assets/` together at the same level. Relative paths also support hosting under a repository subdirectory.
+
+## Third-party assets
+
+[Three.js license](assets/vendor/three-LICENSE.txt) · [GSAP license](https://gsap.com/standard-license/) · [Jersey 10](assets/fonts/jersey-10-OFL.txt) · [DM Sans](assets/fonts/dm-sans-OFL.txt) · [DM Mono](assets/fonts/dm-mono-OFL.txt)
