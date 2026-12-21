@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Raghu WorkBench · Sai Raghu, Backend Engineer</title>
+<meta name="theme-color" content="#170e24">
+<meta name="description" content="Explore Sai Raghu's interactive workbench. Try a sensor fusion backend, take apart a 3D delivery robot, or plan a Python API and data project.">
+<meta property="og:title" content="Raghu WorkBench · Backend Engineering">
+<meta property="og:description" content="Python APIs, data pipelines and connected devices. Explore the projects and try the demos.">
+<link rel="preload" href="jersey.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="desk.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="gsap.min.js"></script><script defer src="projects.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<a href="#" class="brand" aria-label="Raghu WorkBench home"><i data-icon="pc"></i>Raghu WorkBench</a>
+<nav aria-label="Main"><a href="#projects">Projects</a><a href="#services">Services</a><a href="#about">About</a><a class="cta" href="#hire"><i data-icon="mail"></i>Hire me</a></nav>
+</header>
+<main>
+<section class="stage" aria-label="Interactive workbench">
+<div class="art" id="art">
+<img class="scene" src="desk.webp" fetchpriority="high" alt="A pixel art workshop at sunset with a vintage computer, an oscilloscope and a small robot.">
+<div class="face">
+<i data-icon="bot" class="mascot"></i>
+<h1>Hi, I'm Raghu<span>.</span></h1>
+<p>Backend Engineer<span class="cursor"></span></p>
+<a href="#projects" class="view"><i data-icon="folder"></i>View projects</a>
+</div>
+<div class="glass"></div>
+<a class="target scope" href="#demo" aria-label="Try the telemetry demo"><span>Telemetry demo</span></a>
+<a class="target robot" href="#robot" aria-label="Open the robot lab"><span>Robot lab</span></a>
+<a class="target notes" href="#notes" aria-label="Read field notes"><span>Field notes</span></a>
+<a class="secret chip" href="#sentinel" aria-label="Explore Sentinel ECU" title="Sentinel ECU"></a>
+<button class="secret lamp" id="lamp" aria-label="Toggle night lighting" aria-pressed="false" title="Change lighting"></button>
+<div id="dust"></div><div class="led"></div>
+</div>
+</section>
+<div class="dock" aria-label="Explore the desk"><a href="#demo"><i data-icon="pulse"></i>Telemetry</a><a href="#robot"><i data-icon="bot"></i>Robot lab</a><a href="#notes"><i data-icon="book"></i>Field notes</a></div>
+</main>
+<footer><div class="status"><span class="online"></span>Available for freelance work</div><div class="tools"><button id="sound" aria-pressed="false" aria-label="Toggle sound"><i data-icon="mute"></i><span>Sound off</span></button><button id="labels" aria-pressed="true" aria-label="Toggle object labels"><i data-icon="eye"></i><span>Labels on</span></button></div></footer>
+<dialog id="panel" aria-labelledby="caption"><div class="window">
+<div class="bar"><button id="back" aria-label="Back" hidden>Back</button><i id="appIcon"></i><span id="caption"></span><button id="close" aria-label="Close window">×</button></div>
+<div id="content" tabindex="-1"></div>
+</div></dialog>
+<noscript>This interactive desk needs JavaScript. I build Python APIs, data pipelines and connected device backends.</noscript>
+</body></html>
