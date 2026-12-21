@@ -21,7 +21,13 @@
 <main>
 <section class="stage" aria-label="Interactive workbench">
 <div class="art" id="art">
-<img class="scene" src="desk.webp" fetchpriority="high" alt="A pixel art workshop at sunset with a vintage computer, an oscilloscope and a small robot.">
+<img class="scene" src="desk.webp" fetchpriority="high" alt="A pixel art workshop with a vintage computer, an oscilloscope and a small robot.">
+<img class="scene alternate" id="day" src="day.webp" fetchpriority="low" alt="">
+<img class="scene alternate" id="night" src="night.webp" fetchpriority="low" alt="">
+<div class="ambient" aria-hidden="true">
+<div class="steam"><b></b><b></b><b></b></div>
+<div class="trace"></div><div class="sky"></div><div class="botLights"></div>
+</div>
 <div class="face">
 <i data-icon="bot" class="mascot"></i>
 <h1>Hi, I'm Raghu<span>.</span></h1>
@@ -33,13 +39,18 @@
 <a class="target robot" href="#robot" aria-label="Open the robot lab"><span>Robot lab</span></a>
 <a class="target notes" href="#notes" aria-label="Read field notes"><span>Field notes</span></a>
 <a class="secret chip" href="#sentinel" aria-label="Explore Sentinel ECU" title="Sentinel ECU"></a>
-<button class="secret lamp" id="lamp" aria-label="Toggle night lighting" aria-pressed="false" title="Change lighting"></button>
+<button class="secret lamp" id="lamp" aria-label="Cycle desk lighting" title="Change lighting"></button>
 <div id="dust"></div><div class="led"></div>
 </div>
 </section>
 <div class="dock" aria-label="Explore the desk"><a href="#demo"><i data-icon="pulse"></i>Telemetry</a><a href="#robot"><i data-icon="bot"></i>Robot lab</a><a href="#notes"><i data-icon="book"></i>Field notes</a></div>
 </main>
-<footer><div class="status"><span class="online"></span>Available for freelance work</div><div class="tools"><button id="sound" aria-pressed="false" aria-label="Toggle sound"><i data-icon="mute"></i><span>Sound off</span></button><button id="labels" aria-pressed="true" aria-label="Toggle object labels"><i data-icon="eye"></i><span>Labels on</span></button></div></footer>
+<footer><div class="status"><span class="online"></span>Available for freelance work</div><div class="tools">
+<div class="lighting" role="group" aria-label="Desk lighting">
+<button data-time="day" title="Day" aria-label="Day" aria-pressed="false"><i data-icon="sun"></i></button>
+<button data-time="sunset" title="Sunset" aria-label="Sunset" aria-pressed="true"><i data-icon="dusk"></i></button>
+<button data-time="night" title="Night" aria-label="Night" aria-pressed="false"><i data-icon="moon"></i></button>
+</div><button id="sound" aria-pressed="false" aria-label="Toggle sound"><i data-icon="mute"></i><span>Sound off</span></button><button id="labels" aria-pressed="true" aria-label="Toggle object labels"><i data-icon="eye"></i><span>Labels on</span></button></div></footer>
 <dialog id="panel" aria-labelledby="caption"><div class="window">
 <div class="bar"><button id="back" aria-label="Back" hidden>Back</button><i id="appIcon"></i><span id="caption"></span><button id="close" aria-label="Close window">×</button></div>
 <div id="content" tabindex="-1"></div>
