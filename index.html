@@ -32,9 +32,18 @@
       document.head.append(preload);
     })();
   </script>
-  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/style.css?v=2">
   <script defer src="assets/vendor/gsap.min.js"></script>
-  <script type="module" src="src/main.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "./src/desk.js": "./src/desk.js?v=2",
+        "./src/projects.js": "./src/projects.js?v=2",
+        "./src/views.js": "./src/views.js?v=2"
+      }
+    }
+  </script>
+  <script type="module" src="src/main.js?v=2"></script>
 </head>
 <body>
   <header>

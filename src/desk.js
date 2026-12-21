@@ -42,16 +42,30 @@ $('labels').onclick = () => {
 };
 const times = ['day', 'sunset', 'night'];
 const initial = $('initial-scene');
-const scenes = $('scenes');
+const scenes = $('scenes') || document.createElement('div');
 const exposures = new Map();
-let selection = initial.dataset.mode;
+let selection = initial?.dataset.mode || 'sunset';
+
+// An older cached page has three image elements instead of a scene host.
+if (!scenes.isConnected) {
+  scenes.id = 'scenes';
+  const previous = document.querySelectorAll('#art > img.scene');
+  scenes.setAttribute('role', 'img');
+  scenes.setAttribute('aria-label', previous[0].alt);
+  $('art').prepend(scenes);
+  previous.forEach(image => image.remove());
+  try {
+    const saved = localStorage.getItem('workbench-light');
+    if (times.includes(saved)) selection = saved;
+  } catch {}
+}
 
 function exposure(mode) {
   if (!exposures.has(mode)) {
     const image = new Image();
     image.className = 'scene';
     image.alt = '';
-    image.src = mode === initial.dataset.mode ? initial.href : 'assets/images/' + mode + '.webp';
+    image.src = mode === initial?.dataset.mode ? initial.href : 'assets/images/' + mode + '.webp';
     exposures.set(mode, image);
   }
   return exposures.get(mode);
