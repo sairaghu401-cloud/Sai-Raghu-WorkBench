@@ -20,3 +20,7 @@ From the repository root, run `python -m http.server 8000` and visit `http://loc
 The brief builder copies text locally so clients can send it through their freelance platform. It does not submit form data to a server.
 
 The site bundles Three.js, GSAP, Jersey 10, DM Sans and DM Mono. See the accompanying license files and GSAP header for terms.
+
+## Desk lighting
+
+Use the three pixel icons in the footer to switch between daylight, sunset and night, or select the lamp to cycle through them. The last choice is stored in the browser when local storage is available. Ambient motion follows the system reduced motion setting.

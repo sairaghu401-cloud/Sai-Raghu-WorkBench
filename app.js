@@ -1,8 +1,11 @@
 const panel=$('panel'), content=$('content'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const sprites={
+sun:['......xx......','......xx......','..x........x..','...x.xxxx.x...','....xxxxxx....','...xxxxxxxx...','xx.xxxxxxxx.xx','xx.xxxxxxxx.xx','...xxxxxxxx...','....xxxxxx....','...x.xxxx.x...','..x........x..','......xx......','......xx......'],
+dusk:['..............','......xx......','......xx......','..x........x..','...x.xxxx.x...','....xxxxxx....','...xxxxxxxx...','...xxxxxxxx...','..............','xxxxxxxxxxxxxx','..............','..xxxxxxxxxx..','..............','..............'],
+moon:['.....xxxx.....','...xxxxx......','..xxxxx.......','.xxxxx........','.xxxxx.....x..','xxxxx.....xxx.','xxxxx......x..','xxxxxx........','xxxxxxx.......','.xxxxxxxx...xx','.xxxxxxxxxxxxx','..xxxxxxxxxxx.','...xxxxxxxxx..','.....xxxxx....'],
 pc:['..pppppppppp..','.pccccccccccp.','.pcddddddddcp.','.pcdmmddmmdcp.','.pcdmmddmmdcp.','.pcddddddddcp.','.pcddmmmdddcp.','.pcddddddddcp.','.pccccccccccp.','.ppppppppmmpp.','..dddddddddd..','cccccccccccccc','cpppppppppddpc','pppppppppppppp'],
 bot:['......xx......','......xx......','...xxxxxxxx...','..xxxxxxxxxx..','..xx......xx..','xxxx.x..x.xxxx','xxxx.x..x.xxxx','xxxx......xxxx','..xxxxxxxxxx..','...xxxxxxxx...','....x....x....'],
-folder:['.xxxxx..........','xxcccxx.........','xccccxxxxxxxxxx.','xxxx.x..x.xxxxx','xppppppppppppppx','xccccccccccccccx','xccccccccccccccx','xccccccccccccccx','xccccccccccccccx','xccccccccccccccx','xppppppppppppppx','.xxxxxxxxxxxxxx.'],
+folder:['.xxxxx..........','xxcccxx.........','xccccxxxxxxxxxx.','xxxxxxxxxxxxxxxx','xppppppppppppppx','xccccccccccccccx','xccccccccccccccx','xccccccccccccccx','xccccccccccccccx','xccccccccccccccx','xppppppppppppppx','.xxxxxxxxxxxxxx.'],
 mail:['xxxxxxxxxxxxxx','xx..........xx','x.x........x.x','x..xx....xx..x','x....xxxx....x','x.....xx.....x','x............x','x............x','x............x','xxxxxxxxxxxxxx'],
 mute:['.....xx.......','....xxx.......','...xxxx.......','xxxxxxx.x...x.','xxxxxxx..x.x..','xxxxxxx...x...','xxxxxxx..x.x..','xxxxxxx.x...x.','...xxxx.......','....xxx.......','.....xx.......'],
 sound:['.....xx....x..','....xxx.....x.','...xxxx..x..x.','xxxxxxx...x..x','xxxxxxx...x..x','xxxxxxx...x..x','xxxxxxx...x..x','xxxxxxx...x..x','...xxxx..x..x.','....xxx.....x.','.....xx....x..'],
@@ -32,7 +35,31 @@ function tick(pitch=510){
 }
 $('sound').onclick=()=>{audio=!audio;draw($('sound').firstElementChild,audio?'sound':'mute');$('sound').lastElementChild.textContent=audio?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',audio);tick()};
 $('labels').onclick=()=>{const on=!document.body.classList.toggle('clean');$('labels').lastElementChild.textContent=on?'Labels on':'Labels off';$('labels').setAttribute('aria-pressed',on);tick()};
-$('lamp').onclick=()=>{$('lamp').setAttribute('aria-pressed',document.body.classList.toggle('night'));tick(320)};
+const times=['day','sunset','night'];
+let selection='sunset';
+function setLighting(mode,remember=true){
+ if(!times.includes(mode))return;
+ selection=mode;
+ document.body.dataset.time=mode;
+ for(const button of document.querySelectorAll('.lighting button'))button.setAttribute('aria-pressed',String(button.dataset.time===mode));
+ const next=times[(times.indexOf(mode)+1)%times.length];
+ $('lamp').title='Switch to '+next;
+ $('lamp').setAttribute('aria-label','Switch to '+next);
+ if(remember){
+  try{localStorage.setItem('workbench-light',mode)}catch{}
+  tick([580,410,315][times.indexOf(mode)]);
+ }
+}
+for(const button of document.querySelectorAll('.lighting button'))button.onclick=()=>setLighting(button.dataset.time);
+$('lamp').onclick=()=>setLighting(times[(times.indexOf(selection)+1)%times.length]);
+let stored;try{stored=localStorage.getItem('workbench-light')}catch{}
+setLighting(times.includes(stored)?stored:'sunset',false);
+for(const [x,y] of [[11,21],[18,18],[22,25],[12,33],[20,32],[23,37],[15,24],[7,29]]){
+ const star=document.createElement('b');
+ star.style.cssText='left:'+x+'%;top:'+y+'%;animation-delay:-'+(x*.79)+'s';
+ document.querySelector('.sky').appendChild(star)
+}
+
 if(!reduced.matches)gsap.from('.face > *',{y:7,opacity:0,stagger:.07,duration:.32,ease:'power2.out',clearProps:'all'});
 const projects={
 computer:['Vehicle telemetry backend','Python · FastAPI · PostgreSQL · Redis','pulse'],
