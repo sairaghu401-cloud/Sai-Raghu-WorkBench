@@ -2,11 +2,11 @@
 
 **Malluri Sai Raghu** · Backend engineer
 
-[Open the portfolio](https://raghu-workbench.driedphlox16.chatgpt.site) · [Contact](https://raghu-workbench.driedphlox16.chatgpt.site/#contact) · [Try the telemetry demo](https://raghu-workbench.driedphlox16.chatgpt.site/#demo) · [Explore the robot](https://raghu-workbench.driedphlox16.chatgpt.site/#robot)
+[Open the portfolio](https://sairaghu.pages.dev) · [Contact](https://sairaghu.pages.dev/#contact) · [Try the telemetry demo](https://sairaghu.pages.dev/#demo) · [Explore the robot](https://sairaghu.pages.dev/#robot)
 
 I built this interactive workbench to show how my backend projects connect to the devices that produce their data.
 
-[![Pixel-art workbench at sunset with a computer, oscilloscope and tracked robot](assets/images/sunset.webp)](https://raghu-workbench.driedphlox16.chatgpt.site)
+[![Pixel-art workbench at sunset with a computer, oscilloscope and tracked robot](assets/images/sunset.webp)](https://sairaghu.pages.dev)
 
 ## Explore the desk
 
